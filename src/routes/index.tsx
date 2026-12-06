@@ -24,11 +24,11 @@ export const Route = createFileRoute("/")({
 });
 
 const services = [
-  { title: "Animation", description: "Stories brought to life. Frame by frame, from the first sketch to the final scene." },
-  { title: "Video Editing", description: "Finding the rhythm in the footage. Every cut, a deliberate decision." },
-  { title: "Graphic / Brand Design", description: "Distinct identities. Built with clarity, crafted to leave an impression." },
-  { title: "Motion Graphics", description: "Design in motion. Turning complex ideas into compelling visual language." },
-  { title: "3D / VFX", description: "Beyond the possible. New dimensions, seamless effects, unexpected worlds." },
+  { title: "Animation", description: "Story and character, frame by frame." },
+  { title: "Video Editing", description: "Rhythm, pacing and deliberate cuts." },
+  { title: "Graphic / Brand Design", description: "Clear identities that leave a mark." },
+  { title: "Motion Graphics", description: "Complex ideas, made visual." },
+  { title: "3D / VFX", description: "Seamless effects and new worlds." },
 ];
 const projects = [
   { title: "The Shape of Silence", type: "3D EXPLORATION / MOTION DESIGN", image: chrome, alt: "A sculptural chrome ring hovering over black water", description: "A study in reflection, form and stillness. An experimental visual direction exploring the boundary between the organic and the engineered." },
@@ -55,33 +55,29 @@ function Index() {
     </header>
 
     <section className="hero" aria-label="Heimer Studioh">
-      <img className="hero-image" src={cloud.url} alt="A silver-white Trinity mushroom cloud rising against a black sky" fetchPriority="high" />
-      <div className="hero-filing micro">INDEPENDENT CREATIVE STUDIO<br />EST. MMXXVI</div>
-      <div className="hero-filing-right micro">FILE NO. 001<br />STATUS: UNCLASSIFIED</div>
-      <div className="smoke-particles" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
+      <video className="hero-image" autoPlay muted loop playsInline poster={cloud.url} aria-label="A mushroom cloud rising against a black sky"><source src="/hero-cloud.mp4" type="video/mp4" /></video>
+      <div className="hero-smoke" aria-hidden="true" />
       <Reveal className="hero-content">
-        <div className="hero-eyebrow micro">The beginning of something consequential</div>
+        <div className="hero-eyebrow micro">Independent studio · Est. 2026</div>
         <h1>HEIMER <span>STUDIOH</span></h1>
         <p className="hero-tagline">Animation. Editing. Design.</p>
       </Reveal>
       <div className="hero-bottom">
-        <div className="micro">IDEAS WITH IMPACT.<br />FRAMES THAT STAY.</div>
-        <a href="#about" aria-label="Scroll to about"><span className="micro">SCROLL TO EXPLORE</span><span className="scroll-stroke" /></a>
-        <div className="coordinates micro">TRINITY / 1945<br />33°40′38″N 106°28′31″W</div>
+        <div className="micro">Ideas with impact.</div>
+        <a href="#about" aria-label="Scroll to about"><span className="scroll-stroke" /><span className="micro">Scroll</span></a>
       </div>
     </section>
 
     <section id="about" className="section manifesto">
       <SectionLabel number="01">THE MANIFESTO</SectionLabel>
-      <Reveal><h2><Typewriter text="We believe a single idea can change everything." /><br /><span>We give it a form. A rhythm. A life.</span></h2>
-        <p>We are HEIMER STUDIOH. An independent collective of animators, editors and designers, drawn together by a shared obsession: making work that doesn’t just fill a screen. It stays with you.</p>
-        <div className="micro mt-8">NOT MORE NOISE. MORE MEANING.</div>
+      <Reveal><h2><Typewriter text="One idea can change everything." /><br /><span>We give it form.</span></h2>
+        <p>An independent studio of animators, editors and designers. We make work that stays with you.</p>
       </Reveal>
     </section>
 
     <section id="services" className="section">
       <SectionLabel number="02">OUR DISCIPLINES</SectionLabel>
-      <Reveal><div className="section-heading"><h2>THE ELEMENTS<br />OF OUR CRAFT.</h2><p>Different disciplines. One deliberate vision.<br />From first thought to final frame.</p></div></Reveal>
+      <Reveal><div className="section-heading"><h2>THE ELEMENTS<br />OF OUR CRAFT.</h2><p>Five disciplines. One vision.</p></div></Reveal>
       <div className="services-grid">
         {services.map((service, index) => <Reveal key={service.title} className="service"><div className="service-top"><span className="micro">0{index + 1}</span><Plus size={16} strokeWidth={1} /></div><h3>{service.title}</h3><p>{service.description}</p></Reveal>)}
         <div className="service service-last"><div className="micro mb-6">SOMETHING IN MIND?</div><a href="#contact">Let’s make it happen.<ArrowUpRight className="mt-6" size={24} strokeWidth={1} /></a></div>
@@ -90,7 +86,7 @@ function Index() {
 
     <section id="work" className="section">
       <SectionLabel number="03">SELECTED EXPERIMENTS</SectionLabel>
-      <Reveal><div className="section-heading"><h2>EVERY FRAME.<br />A CHAIN REACTION.</h2><p>Studies in form, feeling and movement.<br />A glimpse into our creative world.</p></div></Reveal>
+      <Reveal><div className="section-heading"><h2>EVERY FRAME.<br />A CHAIN REACTION.</h2><p>Studies in form and movement.</p></div></Reveal>
       <div className="work-grid">{projects.map((project,index) => <Reveal key={project.title}>
         <Dialog.Root><Dialog.Trigger asChild><Button variant="ghost" className="project-trigger" aria-label={`View ${project.title}`}>
           <div className="project-image"><img src={project.image.url} alt={project.alt} loading="lazy" /><div className="project-overlay">EXPLORE PROJECT <ArrowUpRight className="ml-auto" /></div></div>
@@ -106,16 +102,16 @@ function Index() {
 
     <section id="team" className="section">
       <SectionLabel number="04">THE COLLECTIVE</SectionLabel>
-      <Reveal><div className="section-heading"><h2>INDEPENDENT MINDS.<br />SHARED OBSESSION.</h2><p>Behind every frame, a human perspective.<br />Meet the minds behind the work.</p></div></Reveal>
+      <Reveal><div className="section-heading"><h2>INDEPENDENT MINDS.<br />SHARED OBSESSION.</h2><p>The people behind the work.</p></div></Reveal>
       <div className="team-grid">
-        {[{ image: director, name: "Team Member 01", role: "CREATIVE DIRECTOR / EDITOR", bio: "Finding the story beneath the surface. A dedication to film, pacing and the power of an unexpected cut." },{ image: designer, name: "Team Member 02", role: "MOTION DESIGNER / VISUAL ARTIST", bio: "A fascination with form and movement. Turning the abstract into something you can feel." }].map(member => <Reveal key={member.name} className="team-member"><div className="team-photo"><img src={member.image.url} alt={`Temporary portrait for ${member.name}`} loading="lazy" /></div><h3>{member.name}</h3><div className="role micro">{member.role}</div><p>{member.bio}</p><a href="#work">SELECTED STUDIO WORK <ArrowUpRight size={13} /></a></Reveal>)}
+        {[{ image: director, name: "Team Member 01", role: "CREATIVE DIRECTOR / EDITOR", bio: "Finds the story beneath the surface." },{ image: designer, name: "Team Member 02", role: "MOTION DESIGNER / VISUAL ARTIST", bio: "Turns the abstract into something you feel." }].map(member => <Reveal key={member.name} className="team-member"><div className="team-photo"><img src={member.image.url} alt={`Temporary portrait for ${member.name}`} loading="lazy" /></div><h3>{member.name}</h3><div className="role micro">{member.role}</div><p>{member.bio}</p><a href="#work">SELECTED STUDIO WORK <ArrowUpRight size={13} /></a></Reveal>)}
       </div>
       <p className="work-note micro">TEAM PORTRAITS & PROFILES — PLACEHOLDERS</p>
     </section>
 
     <section id="contact" className="section">
       <SectionLabel number="05">OPEN A CHANNEL</SectionLabel>
-      <div className="contact-grid"><Reveal><h2>GREAT THINGS<br />START WITH A SPARK.</h2><p className="contact-intro">An idea, a collaboration, an impossible brief.<br />We’re listening.</p><dl className="contact-details"><div><dt>EMAIL</dt><dd>Studio email · coming soon</dd></div><div><dt>TELEPHONE</dt><dd>Contact number · coming soon</dd></div><div><dt>INSTAGRAM</dt><dd>Studio handle · coming soon</dd></div></dl></Reveal>
+      <div className="contact-grid"><Reveal><h2>GREAT THINGS<br />START WITH A SPARK.</h2><p className="contact-intro">Tell us what you’re making.</p><dl className="contact-details"><div><dt>EMAIL</dt><dd>Studio email · coming soon</dd></div><div><dt>TELEPHONE</dt><dd>Contact number · coming soon</dd></div><div><dt>INSTAGRAM</dt><dd>Studio handle · coming soon</dd></div></dl></Reveal>
         <Reveal><form className="contact-form" onSubmit={submitContact}><div className="telegram-heading micro"><span>INCOMING TRANSMISSION</span><span>NO. 001</span></div><label htmlFor="contact-name">01 / YOUR NAME</label><input id="contact-name" name="name" required autoComplete="name" placeholder="Name" maxLength={120} /><label htmlFor="contact-email">02 / EMAIL ADDRESS</label><input id="contact-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" /><label htmlFor="contact-message">03 / THE MESSAGE</label><textarea id="contact-message" name="message" required placeholder="Tell us what you have in mind." rows={4} maxLength={5000} /><Button className="submit" type="submit" variant="outline">PREPARE TRANSMISSION <ArrowUpRight size={16} /></Button><p className="contact-status" role="status">{contactStatus || "Contact channel awaiting activation."}</p></form></Reveal>
       </div>
     </section>
