@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep the studio portfolio as one scroll-driven index route; section anchors preserve the cinematic narrative.
+- Define visual styling and motion fallbacks in the global design system; reusable UI controls use the existing Button component.
+- Use Framer Motion scroll values for the decorative bomb and native intersection observers for section reveals; avoid per-frame React state updates.
+- Contact submission must not claim delivery without a configured recipient or delivery service; preserve entered information while configuration is pending.
