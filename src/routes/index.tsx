@@ -1,126 +1,116 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { ArrowDown, ArrowUpRight, ArrowUp, Menu, X, Plus } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ArrowUp, Menu, X } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Button } from "@/components/ui/button";
-import { Reveal, ScrollNarrative, Typewriter } from "@/components/scroll-narrative";
-import cloud from "@/assets/trinity-cloud.webp.asset.json";
-import chrome from "@/assets/chrome-study.webp.asset.json";
-import film from "@/assets/silent-frame.webp.asset.json";
-import portrait from "@/assets/oppenheimer-portrait.jpeg.asset.json";
-import director from "@/assets/team-director.webp.asset.json";
-import designer from "@/assets/team-designer.webp.asset.json";
+import { Scramble } from "@/components/scramble";
+import { LocalTime } from "@/components/local-time";
+import { content, externalWebsite } from "@/content";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "HEIMER STUDIOH — Animation. Editing. Design." },
-    { name: "description", content: "Independent minds. Unforgettable frames. Explore animation, editing, motion graphics and brand design from HEIMER STUDIOH." },
-    { property: "og:title", content: "HEIMER STUDIOH — Independent Creative Studio" },
-    { property: "og:description", content: "Animation. Editing. Design. Ideas with impact. Frames that stay." },
+    { title: `${content.studio} — ${content.tagline}` },
+    { name: "description", content: content.description },
+    { property: "og:title", content: `${content.studio} — Independent Creative Studio` },
+    { property: "og:description", content: content.description },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: Index,
 });
 
-const services = [
-  { title: "Animation", description: "Story and character, frame by frame." },
-  { title: "Video Editing", description: "Rhythm, pacing and deliberate cuts." },
-  { title: "Graphic / Brand Design", description: "Clear identities that leave a mark." },
-  { title: "Motion Graphics", description: "Complex ideas, made visual." },
-  { title: "3D / VFX", description: "Seamless effects and new worlds." },
-];
-const projects = [
-  { title: "The Shape of Silence", type: "3D EXPLORATION / MOTION DESIGN", image: chrome, alt: "A sculptural chrome ring hovering over black water", description: "A study in reflection, form and stillness. An experimental visual direction exploring the boundary between the organic and the engineered." },
-  { title: "Between the Frames", type: "FILM CONCEPT / ART DIRECTION", image: film, alt: "A solitary silhouette in a monumental concrete tunnel", description: "Light, shadow and the space between. A cinematic concept exploring how a single frame can hold an entire story." },
-];
-function SectionLabel({ number, children }: { number: string; children: string }) { return <div className="section-label micro"><span>{number}</span><span>{children}</span></div>; }
-
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactStatus, setContactStatus] = useState("");
   const submitContact = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setContactStatus("Transmission pending. The studio’s contact address is being confirmed. Your message has not been sent; your details remain below.");
+    setContactStatus(content.form.pending);
   };
+  const emailReady = !content.contact.email.startsWith("[");
+  const phoneReady = !content.contact.phone.startsWith("[");
+  const instagram = externalWebsite(content.contact.instagram);
   return <main className="studio" id="top">
-    <div className="film-grain" aria-hidden="true" />
-    <ScrollNarrative />
     <header className="studio-nav">
-      <a href="#top" className="wordmark" aria-label="Heimer Studioh home">HEIMER<span className="text-muted-foreground">®</span></a>
-      <Button variant="ghost" size="icon" className="mobile-menu" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="studio-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
-      <nav id="studio-navigation" aria-label="Main navigation" className={`nav-links ${menuOpen ? "open" : ""}`}>
-        {["About", "Services", "Work", "Team", "Contact"].map(item => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)} className={item === "Contact" ? "nav-contact" : ""}>{item}{item === "Contact" && <ArrowUpRight className="inline-block ml-3 size-3" />}</a>)}
-      </nav>
+      <div className="frame nav-frame">
+        <Button asChild variant="link" className="wordmark"><a href="#top" aria-label={content.studio}>{content.wordmark}</a></Button>
+        <nav aria-label={content.navigationLabel} className="nav-links">{content.navigation.map(item => <Button asChild variant="link" className="nav-link" key={item.id}><a href={`#${item.id}`}><Scramble text={item.label} /></a></Button>)}</nav>
+        <LocalTime />
+        <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
+          <Dialog.Trigger asChild><Button variant="ghost" size="icon" className="mobile-toggle" aria-label={content.openNavigation}><Menu /></Button></Dialog.Trigger>
+          <Dialog.Portal><Dialog.Overlay className="menu-overlay" /><Dialog.Content className="mobile-navigation" aria-describedby={undefined}>
+            <div className="mobile-nav-top"><Dialog.Title className="wordmark">{content.wordmark}</Dialog.Title><Dialog.Close asChild><Button variant="ghost" size="icon" aria-label={content.closeNavigation}><X /></Button></Dialog.Close></div>
+            <nav aria-label={content.navigationLabel}>{content.navigation.map(item => <Button asChild variant="link" key={item.id}><a href={`#${item.id}`} onClick={() => setMenuOpen(false)}><Scramble text={item.label.toUpperCase()} /><ArrowUpRight /></a></Button>)}</nav>
+            <LocalTime />
+          </Dialog.Content></Dialog.Portal>
+        </Dialog.Root>
+      </div>
     </header>
 
-    <section className="hero" aria-label="Heimer Studioh">
-      <video className="hero-image" autoPlay muted loop playsInline poster={cloud.url} aria-label="A mushroom cloud rising against a black sky"><source src="/hero-cloud.mp4" type="video/mp4" /></video>
-      <div className="hero-smoke" aria-hidden="true" />
-      <Reveal className="hero-content">
-        <div className="hero-eyebrow micro">Independent studio · Est. 2026</div>
-        <h1>HEIMER <span>STUDIOH</span></h1>
-        <p className="hero-tagline">Animation. Editing. Design.</p>
-      </Reveal>
-      <div className="hero-bottom">
-        <div className="micro">Ideas with impact.</div>
-        <a href="#about" aria-label="Scroll to about"><span className="scroll-stroke" /><span className="micro">Scroll</span></a>
+    <section className="hero" aria-label={content.studio}>
+      <img className="hero-image" src={content.hero.image} alt={content.hero.alt} fetchPriority="high" />
+      <div className="frame hero-frame">
+        <div className="hero-content"><h1>{content.titleLines.map(line => <span className="title-line" key={line}><Scramble text={line} decode /></span>)}</h1><p className="hero-tagline">{content.tagline}</p></div>
+        <Button asChild variant="link" className="scroll-link"><a href="#about"><span>{content.scroll}</span><span className="scroll-line" /><ArrowDown /></a></Button>
       </div>
     </section>
 
-    <section id="about" className="section manifesto">
-      <SectionLabel number="01">THE MANIFESTO</SectionLabel>
-      <Reveal><h2><Typewriter text="One idea can change everything." /><br /><span>We give it form.</span></h2>
-        <p>An independent studio of animators, editors and designers. We make work that stays with you.</p>
-      </Reveal>
-    </section>
+    <div className="marquee" aria-label={content.marquee}><div className="marquee-track" aria-hidden="true">{Array.from({ length: 4 }, (_, index) => <span key={index}>{content.marquee}&nbsp;</span>)}</div><span className="marquee-edge edge-left" aria-hidden="true"><i /><i /><i /></span><span className="marquee-edge edge-right" aria-hidden="true"><i /><i /><i /></span></div>
 
-    <section id="services" className="section">
-      <SectionLabel number="02">OUR DISCIPLINES</SectionLabel>
-      <Reveal><div className="section-heading"><h2>THE ELEMENTS<br />OF OUR CRAFT.</h2><p>Five disciplines. One vision.</p></div></Reveal>
-      <div className="services-grid">
-        {services.map((service, index) => <Reveal key={service.title} className="service"><div className="service-top"><span className="micro">0{index + 1}</span><Plus size={16} strokeWidth={1} /></div><h3>{service.title}</h3><p>{service.description}</p></Reveal>)}
-        <div className="service service-last"><div className="micro mb-6">SOMETHING IN MIND?</div><a href="#contact">Let’s make it happen.<ArrowUpRight className="mt-6" size={24} strokeWidth={1} /></a></div>
-      </div>
-    </section>
+    <section id="about" className="section about-section"><div className="frame grid-frame">
+      <h2 className="about-statement"><Scramble text={content.about.statement.toUpperCase()} decode /></h2>
+      <p className="about-copy">{content.about.paragraph}</p>
+    </div></section>
 
-    <section id="work" className="section">
-      <SectionLabel number="03">SELECTED EXPERIMENTS</SectionLabel>
-      <Reveal><div className="section-heading"><h2>EVERY FRAME.<br />A CHAIN REACTION.</h2><p>Studies in form and movement.</p></div></Reveal>
-      <div className="work-grid">{projects.map((project,index) => <Reveal key={project.title}>
-        <Dialog.Root><Dialog.Trigger asChild><Button variant="ghost" className="project-trigger" aria-label={`View ${project.title}`}>
-          <div className="project-image"><img src={project.image.url} alt={project.alt} loading="lazy" /><div className="project-overlay">EXPLORE PROJECT <ArrowUpRight className="ml-auto" /></div></div>
-          <div className="project-caption"><div><h3>{project.title}</h3><p className="micro">PROJECT 0{index+1} · {project.type}</p></div><ArrowUpRight size={20} strokeWidth={1} /></div>
+    <section id="services" className="section"><div className="frame grid-frame">
+      <h2 className="section-title"><Scramble text={content.servicesTitle} decode /></h2>
+      <div className="services-list">{content.services.map(service => <div className="service-row" key={service.name}><h3><Scramble text={service.name.toUpperCase()} /></h3><p>{service.description}</p></div>)}</div>
+    </div></section>
+
+    <section id="work" className="section"><div className="frame grid-frame">
+      <h2 className="section-title"><Scramble text={content.workTitle} decode /></h2>
+      <div className="work-grid">{content.projects.map(project => <article className="project" key={project.title}>
+        <Dialog.Root><Dialog.Trigger asChild><Button variant="ghost" className="project-trigger" aria-label={`${content.view} ${project.title}`}>
+          <span className="project-image"><img src={project.image} alt={project.alt} loading="lazy" /><span className="project-view">{content.view}<ArrowUpRight /></span></span>
+          <span className="project-caption"><span className="project-name">{project.title.toUpperCase()}</span><ArrowUpRight /></span>
+          <span className="project-category">{project.category}</span>
         </Button></Dialog.Trigger>
-        <Dialog.Portal><Dialog.Overlay className="project-dialog"><Dialog.Content className="project-dialog-inner" aria-describedby={`project-description-${index}`}>
-          <Dialog.Close asChild><Button variant="ghost" size="icon" className="dialog-close" aria-label="Close project"><X /></Button></Dialog.Close>
-          <img src={project.image.url} alt={project.alt} /><Dialog.Title asChild><h2>{project.title}</h2></Dialog.Title><div className="micro">CONCEPT STUDY / {project.type}</div><Dialog.Description id={`project-description-${index}`}>{project.description}</Dialog.Description>
-        </Dialog.Content></Dialog.Overlay></Dialog.Portal></Dialog.Root>
-      </Reveal>)}</div>
-      <p className="work-note micro">CONCEPT STUDIES — ORIGINAL SHOWCASE PLACEHOLDERS</p>
-    </section>
+        <Dialog.Portal><Dialog.Overlay className="viewer-overlay" /><Dialog.Content className="project-viewer" aria-describedby={undefined}>
+          <div className="viewer-top"><Dialog.Title>{project.title.toUpperCase()}</Dialog.Title><Dialog.Close asChild><Button variant="ghost" size="icon" aria-label={content.closeProject}><X /></Button></Dialog.Close></div>
+          <img src={project.image} alt={project.alt} /><p>{project.category}</p>
+        </Dialog.Content></Dialog.Portal></Dialog.Root>
+      </article>)}</div>
+    </div></section>
 
-    <section id="team" className="section">
-      <SectionLabel number="04">THE COLLECTIVE</SectionLabel>
-      <Reveal><div className="section-heading"><h2>INDEPENDENT MINDS.<br />SHARED OBSESSION.</h2><p>The people behind the work.</p></div></Reveal>
-      <div className="team-grid">
-        {[{ image: director, name: "Team Member 01", role: "CREATIVE DIRECTOR / EDITOR", bio: "Finds the story beneath the surface." },{ image: designer, name: "Team Member 02", role: "MOTION DESIGNER / VISUAL ARTIST", bio: "Turns the abstract into something you feel." }].map(member => <Reveal key={member.name} className="team-member"><div className="team-photo"><img src={member.image.url} alt={`Temporary portrait for ${member.name}`} loading="lazy" /></div><h3>{member.name}</h3><div className="role micro">{member.role}</div><p>{member.bio}</p><a href="#work">SELECTED STUDIO WORK <ArrowUpRight size={13} /></a></Reveal>)}
+    <section id="team" className="section"><div className="frame grid-frame">
+      <h2 className="section-title"><Scramble text={content.teamTitle} decode /></h2>
+      <div className="team-grid">{content.team.map((member, index) => {
+        const portfolio = externalWebsite(member.portfolioUrl);
+        return <article className="team-member" key={index}><div className="team-photo"><img src={member.image} alt={member.alt} loading="lazy" /></div><div className="team-heading"><h3><Scramble text={member.name} /></h3><span>{member.role}</span></div><p>{member.bio}</p>
+          {portfolio ? <Button asChild variant="link" className="portfolio-link"><a href={portfolio} target="_blank" rel="noopener noreferrer">{content.portfolioLabel}<ArrowUpRight /></a></Button> : <span className="portfolio-link portfolio-pending" title={member.portfolioUrl} aria-disabled="true">{content.portfolioLabel}<ArrowUpRight /><span>{member.portfolioUrl}</span></span>}
+        </article>;
+      })}</div>
+    </div></section>
+
+    <section id="contact" className="section contact-section"><div className="frame grid-frame">
+      <h2 className="contact-title"><Scramble text={content.contactTitle} decode /></h2>
+      <div className="contact-links">
+        {emailReady ? <a href={`mailto:${content.contact.email}`}>{content.contactLabels.email}<ArrowUpRight /></a> : <span aria-disabled="true">{content.contactLabels.email}<span className="contact-placeholder">{content.contact.email}</span></span>}
+        {phoneReady ? <a href={`tel:${content.contact.phone}`}>{content.contactLabels.phone}<ArrowUpRight /></a> : <span aria-disabled="true">{content.contactLabels.phone}<span className="contact-placeholder">{content.contact.phone}</span></span>}
+        {instagram ? <a href={instagram} target="_blank" rel="noopener noreferrer">{content.contactLabels.instagram}<ArrowUpRight /></a> : <span aria-disabled="true">{content.contactLabels.instagram}<span className="contact-placeholder">{content.contact.instagram}</span></span>}
       </div>
-      <p className="work-note micro">TEAM PORTRAITS & PROFILES — PLACEHOLDERS</p>
-    </section>
+      <form className="contact-form" onSubmit={submitContact}>
+        <label htmlFor="contact-name">{content.form.name}</label><input id="contact-name" name="name" required autoComplete="name" maxLength={120} />
+        <label htmlFor="contact-email">{content.form.email}</label><input id="contact-email" name="email" type="email" required autoComplete="email" />
+        <label htmlFor="contact-message">{content.form.message}</label><textarea id="contact-message" name="message" required rows={3} maxLength={5000} />
+        <Button type="submit" variant="outline" className="send-button">{content.form.send}<ArrowUpRight /></Button>
+        {contactStatus && <p className="contact-status" role="status">{contactStatus}</p>}
+      </form>
+    </div></section>
 
-    <section id="contact" className="section">
-      <SectionLabel number="05">OPEN A CHANNEL</SectionLabel>
-      <div className="contact-grid"><Reveal><h2>GREAT THINGS<br />START WITH A SPARK.</h2><p className="contact-intro">Tell us what you’re making.</p><dl className="contact-details"><div><dt>EMAIL</dt><dd>Studio email · coming soon</dd></div><div><dt>TELEPHONE</dt><dd>Contact number · coming soon</dd></div><div><dt>INSTAGRAM</dt><dd>Studio handle · coming soon</dd></div></dl></Reveal>
-        <Reveal><form className="contact-form" onSubmit={submitContact}><div className="telegram-heading micro"><span>INCOMING TRANSMISSION</span><span>NO. 001</span></div><label htmlFor="contact-name">01 / YOUR NAME</label><input id="contact-name" name="name" required autoComplete="name" placeholder="Name" maxLength={120} /><label htmlFor="contact-email">02 / EMAIL ADDRESS</label><input id="contact-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" /><label htmlFor="contact-message">03 / THE MESSAGE</label><textarea id="contact-message" name="message" required placeholder="Tell us what you have in mind." rows={4} maxLength={5000} /><Button className="submit" type="submit" variant="outline">PREPARE TRANSMISSION <ArrowUpRight size={16} /></Button><p className="contact-status" role="status">{contactStatus || "Contact channel awaiting activation."}</p></form></Reveal>
-      </div>
-    </section>
-
-    <section id="trinity" className="final" aria-label="The final frame">
-      <img className="final-image" src={portrait.url} alt="J. Robert Oppenheimer wearing his signature porkpie hat" loading="lazy" />
-      <div className="final-top micro"><span>THE FINAL FRAME</span><span>TRINITY / 1945</span></div>
-      <div className="final-content"><Reveal><blockquote>“Now I am become Death,<br />the destroyer of worlds.”</blockquote><div className="final-credit micro">J. ROBERT OPPENHEIMER</div></Reveal>
-        <footer className="footer"><a href="#top" className="wordmark">HEIMER STUDIOH</a><span className="copyright micro">© 2026 HEIMER STUDIOH. ALL RIGHTS RESERVED.</span><a href="#top" aria-label="Back to top"><ArrowUp size={20} strokeWidth={1} /></a></footer>
+    <section className="final-frame" aria-label={content.final.credit}>
+      <img className="final-image" src={content.final.image} alt={content.final.alt} loading="lazy" />
+      <div className="frame final-content"><blockquote>{content.final.quote}<cite>{content.final.credit}</cite></blockquote>
+        <footer className="studio-footer"><span>{content.final.copyright}</span><Button asChild variant="ghost" size="icon"><a href="#top" aria-label={content.backToTop}><ArrowUp /></a></Button></footer>
       </div>
     </section>
   </main>;
